@@ -1,0 +1,9 @@
+# Оптимізована модель для застосунку «Картки з нотаток».
+# Створення:  ollama create flashcards-4b -f Modelfile
+FROM qwen3:4b-instruct-2507-q4_K_M
+# Усі 37 шарів на GPU. За замовчуванням Ollama ставить на 4 GB VRAM лише 26/37, решта рахується на CPU (~23 tok/s замість ~55).
+PARAMETER num_gpu 99
+# Контекст 8192: промпт (~500) + нотатки (до ~3000) + відповідь (до 2500) токенів.
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
